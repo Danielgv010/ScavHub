@@ -8,6 +8,13 @@
       "when": 1798588328235,
       "tag": "0000_slimy_edwin_jarvis",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798589775534,
+      "tag": "0001_curvy_havok",
+      "breakpoints": true
     }
   ]
 }
