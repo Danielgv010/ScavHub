@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { Avatar } from "@/components/avatar";
+import { requireSession } from "@/features/auth/session";
+
+// New sections get a link here.
+const nav = [{ href: "/home", label: "Home" }];
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const { user } = await requireSession();
+  return (
+    <div className="mx-auto max-w-5xl px-6">
+      <header className="flex h-20 items-center gap-6">
+        <strong className="text-lg">Tripmates</strong>
+        <nav className="flex flex-1 gap-4">
+          {nav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
+        </nav>
+        <Link href="/account" aria-label="Your account"><Avatar name={user.name} image={user.image} /></Link>
+      </header>
+      <main className="py-8">{children}</main>
+    </div>
+  );
+}

@@ -1,0 +1,54 @@
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { nextCookies } from "better-auth/next-js";
+import { db } from "@/db";
+import * as schema from "@/db/schema";
+
+async function discord(path: string, token: string) {
+  const res = await fetch(`https://discord.com/api/v10${path}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  });
+  return res.ok ? res.json() : null;
+}
+
+export const auth = betterAuth({
+  database: drizzleAdapter(db, { provider: "pg", schema }),
+  user: {
+    additionalFields: { username: { type: "string", required: false, input: false } },
+    deleteUser: { enabled: true },
+  },
+  socialProviders: {
+    discord: {
+      clientId: process.env.DISCORD_CLIENT_ID!,
+      clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+      scope: ["guilds"],
+      overrideUserInfoOnSignIn: true,
+      // Returning null rejects the sign-in before anything is saved.
+      async getUserInfo({ accessToken }) {
+        if (!accessToken) return null;
+        const [me, guilds] = await Promise.all([
+          discord("/users/@me", accessToken),
+          discord("/users/@me/guilds", accessToken),
+        ]);
+        const isMember =
+          Array.isArray(guilds) && guilds.some((g) => g.id === process.env.DISCORD_GUILD_ID);
+        if (!me || !isMember) return null;
+        return {
+          user: {
+            id: me.id,
+            name: me.global_name ?? me.username,
+            username: me.username,
+            email: me.email ?? `${me.id}@discord.invalid`,
+            emailVerified: Boolean(me.verified),
+            image: me.avatar
+              ? `https://cdn.discordapp.com/avatars/${me.id}/${me.avatar}.png`
+              : undefined,
+          },
+          data: me,
+        };
+      },
+    },
+  },
+  plugins: [nextCookies()],
+});

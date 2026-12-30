@@ -1,0 +1,10 @@
+@import "tailwindcss";
+:root { color-scheme: light; --bg:#f6f8f7; --fg:#102a33; --muted:#4a616a; --card:#e6f1f0; --accent:#0e7c86; --on-accent:#fff; --danger:#b3261e; }
+.dark { color-scheme: dark; --bg:#0f1d29; --fg:#edf5f5; --muted:#a9c1c9; --card:#182c3b; --accent:#6fd0d2; --on-accent:#0f1d29; --danger:#ffa8a0; }
+@theme inline {
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-muted: var(--muted); --color-card: var(--card);
+  --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-danger: var(--danger);
+  --font-sans: var(--font-manrope), sans-serif;
+}
+@layer base { body { background: var(--bg); color: var(--fg); } button { cursor: pointer; } }
+@layer components { .btn { @apply h-13 rounded-2xl px-6 font-semibold; } }
