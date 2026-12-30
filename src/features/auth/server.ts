@@ -14,6 +14,7 @@ async function discord(path: string, token: string) {
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  account: { encryptOAuthTokens: true },
   user: {
     additionalFields: { username: { type: "string", required: false, input: false } },
     deleteUser: { enabled: true },
