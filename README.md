@@ -1,4 +1,4 @@
-# Tripmates
+# ScavHub
 
 ## Run it
 1. Create an app at https://discord.com/developers/applications. Under OAuth2, add the redirect
