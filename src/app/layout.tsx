@@ -6,7 +6,7 @@ import "./globals.css";
 import { I18nProvider } from "@/features/i18n/provider";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
-export const metadata: Metadata = { title: "Tripmates" };
+export const metadata: Metadata = { title: "ScavHub" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const i18n = await getI18n();
