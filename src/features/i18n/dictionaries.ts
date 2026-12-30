@@ -10,6 +10,8 @@ const en = {
   map: "My world map", pick: "Choose a country", want: "Want to go", meh: "Indifferent", no: "Don’t want to go",
   clear: "Clear", regions: "Show regions", world: "Back to world", saveError: "Couldn’t save. Try again.",
   loadError: "No map data available here.",
+  newTrip: "New trip", create: "Create trip", tripName: "Name", description: "Description", edit: "Edit trip", save: "Save",
+  deleteTrip: "Delete trip", deleteTripWarn: "This permanently deletes the trip.",
 };
 const es: typeof en = {
   home: "Inicio", profile: "Perfil", hi: "Hola, {name}", noTrips: "Aún no hay viajes",
@@ -23,6 +25,8 @@ const es: typeof en = {
   map: "Mi mapa del mundo", pick: "Elige un país", want: "Quiero ir", meh: "Indiferente", no: "No quiero ir",
   clear: "Quitar", regions: "Ver regiones", world: "Volver al mundo", saveError: "No se pudo guardar. Inténtalo de nuevo.",
   loadError: "No hay datos de mapa aquí.",
+  newTrip: "Nuevo viaje", create: "Crear viaje", tripName: "Nombre", description: "Descripción", edit: "Editar viaje", save: "Guardar",
+  deleteTrip: "Eliminar viaje", deleteTripWarn: "Esto elimina el viaje para siempre.",
 };
 export const dictionaries = { "en-US": en, "es-ES": es };
 export type Locale = keyof typeof dictionaries;

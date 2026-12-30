@@ -55,3 +55,11 @@ export const placeMark = pgTable(
   { userId: owner(), code: text("code").notNull(), status: text("status").notNull() },
   (t) => [primaryKey({ columns: [t.userId, t.code] })],
 );
+
+export const trip = pgTable("trip", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description").notNull().default(""),
+  createdBy: text("created_by").notNull().references(() => user.id, { onDelete: "cascade" }),
+  ...stamps(),
+});

@@ -15,6 +15,13 @@
       "when": 1798589775534,
       "tag": "0001_curvy_havok",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798641155510,
+      "tag": "0002_charming_sway",
+      "breakpoints": true
     }
   ]
 }
