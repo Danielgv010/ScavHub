@@ -1,4 +1,4 @@
-import { boolean, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 
 const time = (name: string) => timestamp(name, { withTimezone: true });
 const stamps = () => ({
@@ -49,3 +49,9 @@ export const verification = pgTable("verification", {
   expiresAt: time("expires_at").notNull(),
   ...stamps(),
 });
+
+export const placeMark = pgTable(
+  "place_mark",
+  { userId: owner(), code: text("code").notNull(), status: text("status").notNull() },
+  (t) => [primaryKey({ columns: [t.userId, t.code] })],
+);
