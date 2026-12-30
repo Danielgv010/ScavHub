@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import { requireSession } from "@/features/auth/session";
 import { getI18n } from "@/features/i18n/server";
 import { deleteTrip, updateTrip } from "@/features/trips/actions";
+import { People } from "@/features/trips/people";
 import { getTrip } from "@/features/trips/queries";
+import { can } from "@/features/trips/roles";
 import { TripFields } from "@/features/trips/trip-fields";
 
 export default async function TripPage({ params }: { params: Promise<{ id: string }> }) {
@@ -13,23 +15,26 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
   const { t } = await getI18n();
 
   return (
-    <section className="mx-auto flex max-w-xl flex-col gap-4">
+    <div className="grid gap-8 md:grid-cols-2 md:items-start">
+    <section className="flex flex-col gap-4">
       <h1 className="text-3xl font-extrabold break-words">{trip.name}</h1>
       {trip.description && <p className="text-muted whitespace-pre-line break-words">{trip.description}</p>}
-      <details>
+      {can(trip.access, "edit") && <details>
         <summary className="cursor-pointer font-semibold text-accent">{t.edit}</summary>
         <form action={updateTrip.bind(null, id)} className="mt-3 flex flex-col gap-3">
           <TripFields t={t} name={trip.name} description={trip.description} />
           <button className="btn bg-accent text-on-accent">{t.save}</button>
         </form>
-      </details>
-      <details>
+      </details>}
+      {can(trip.access, "delete") && <details>
         <summary className="cursor-pointer font-semibold text-danger">{t.deleteTrip}</summary>
         <form action={deleteTrip.bind(null, id)} className="mt-3 flex flex-col gap-3">
           <p>{t.deleteTripWarn}</p>
           <button className="btn bg-danger text-bg">{t.deleteTrip}</button>
         </form>
-      </details>
+      </details>}
     </section>
+    <People t={t} tripId={id} creatorId={trip.createdBy} manage={can(trip.access, "manage")} />
+    </div>
   );
 }

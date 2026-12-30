@@ -12,6 +12,8 @@ const en = {
   loadError: "No map data available here.",
   newTrip: "New trip", create: "Create trip", tripName: "Name", description: "Description", edit: "Edit trip", save: "Save",
   deleteTrip: "Delete trip", deleteTripWarn: "This permanently deletes the trip.",
+  people: "People", creator: "Creator", organizer: "Organizer", contributor: "Contributor", viewer: "Viewer", role: "Role",
+  person: "Choose a person", add: "Add", remove: "Remove", nobody: "Nobody else to add yet. Friends appear here after signing in once.",
 };
 const es: typeof en = {
   home: "Inicio", profile: "Perfil", hi: "Hola, {name}", noTrips: "Aún no hay viajes",
@@ -27,6 +29,8 @@ const es: typeof en = {
   loadError: "No hay datos de mapa aquí.",
   newTrip: "Nuevo viaje", create: "Crear viaje", tripName: "Nombre", description: "Descripción", edit: "Editar viaje", save: "Guardar",
   deleteTrip: "Eliminar viaje", deleteTripWarn: "Esto elimina el viaje para siempre.",
+  people: "Personas", creator: "Creador", organizer: "Organizador", contributor: "Colaborador", viewer: "Observador", role: "Rol",
+  person: "Elige una persona", add: "Añadir", remove: "Quitar", nobody: "Aún no hay nadie más. Tus amigos aparecerán tras iniciar sesión una vez.",
 };
 export const dictionaries = { "en-US": en, "es-ES": es };
 export type Locale = keyof typeof dictionaries;
