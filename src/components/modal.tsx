@@ -1,0 +1,26 @@
+"use client";
+import { createContext, useContext, useRef } from "react";
+
+const Ctx = createContext<() => void>(() => {});
+export const useCloseModal = () => useContext(Ctx);
+
+export function Modal({ label, title, icon, danger, children }: { label: string; title: string; icon: React.ReactNode; danger?: boolean; children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const close = () => ref.current?.close();
+  return (
+    <>
+      <button type="button" aria-label={label} title={label} onClick={() => ref.current?.showModal()}
+        className={`grid size-11 place-items-center rounded-full bg-card ${danger ? "text-danger" : "text-accent"}`}>{icon}</button>
+      <dialog ref={ref} aria-label={title} onClick={(e) => e.target === e.currentTarget && close()}
+        className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-3xl bg-bg p-0 text-fg shadow-2xl backdrop:bg-black/50">
+        <div className="flex flex-col gap-4 p-6">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-xl font-extrabold">{title}</h2>
+            <button type="button" aria-label="✕" onClick={close} className="size-9 rounded-full bg-card">✕</button>
+          </div>
+          <Ctx.Provider value={close}>{children}</Ctx.Provider>
+        </div>
+      </dialog>
+    </>
+  );
+}

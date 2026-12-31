@@ -1,4 +1,4 @@
-import { boolean, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, date, integer, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 
 const time = (name: string) => timestamp(name, { withTimezone: true });
 const stamps = () => ({
@@ -60,6 +60,8 @@ export const trip = pgTable("trip", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   description: text("description").notNull().default(""),
+  duration: integer("duration"),
+  lockedStart: date("locked_start"),
   createdBy: text("created_by").notNull().references(() => user.id, { onDelete: "cascade" }),
   ...stamps(),
 });
@@ -72,4 +74,18 @@ export const tripMember = pgTable(
     role: text("role").notNull(),
   },
   (t) => [primaryKey({ columns: [t.tripId, t.userId] })],
+);
+
+const tripId = () => text("trip_id").notNull().references(() => trip.id, { onDelete: "cascade" });
+
+export const availability = pgTable(
+  "availability",
+  { tripId: tripId(), userId: owner(), day: date("day").notNull() },
+  (t) => [primaryKey({ columns: [t.tripId, t.userId, t.day] })],
+);
+
+export const dateVote = pgTable(
+  "date_vote",
+  { tripId: tripId(), userId: owner(), start: date("start").notNull(), value: integer("value").notNull() },
+  (t) => [primaryKey({ columns: [t.tripId, t.userId, t.start] })],
 );

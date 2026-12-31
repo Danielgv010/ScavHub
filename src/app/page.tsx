@@ -1,30 +1,35 @@
+import Link from "next/link";
+import { requireSession } from "@/features/auth/session";
 import { getI18n } from "@/features/i18n/server";
-import { redirect } from "next/navigation";
-import { SignInButton } from "@/features/auth/sign-in-button";
-import { getSession } from "@/features/auth/session";
+import { listTrips } from "@/features/trips/queries";
 
-export default async function SignIn({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  if (await getSession()) redirect("/home");
+export default async function Home() {
+  const { user } = await requireSession();
   const { t } = await getI18n();
-  const { error } = await searchParams;
+  const trips = await listTrips(user.id);
   return (
-    <main className="mx-auto grid min-h-dvh max-w-5xl content-center gap-10 p-6 md:grid-cols-2 md:items-center">
-      <div aria-hidden className="relative h-64 overflow-hidden rounded-t-full rounded-b-3xl bg-card md:h-[28rem]">
-        <div className="absolute top-1/4 left-1/2 size-24 -translate-x-1/2 rounded-full bg-bg" />
-        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-accent" />
-        <div className="absolute bottom-[30%] left-1/2 h-1.5 w-32 -translate-x-1/2 rounded bg-card" />
-        <div className="absolute bottom-[20%] left-1/2 h-1.5 w-16 -translate-x-1/2 rounded bg-card" />
+    <>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-extrabold">{t.hi.replace("{name}", user.name)}</h1>
+        <Link href="/trips/new" className="rounded-2xl bg-accent px-5 py-3 font-semibold text-on-accent">{t.newTrip}</Link>
       </div>
-      <div className="flex flex-col gap-6">
-        <h1 className="text-4xl font-extrabold md:text-5xl">{t.headline}</h1>
-        {error && (
-          <p role="alert" className="text-danger">
-            {t.signInError}
-          </p>
-        )}
-        <SignInButton />
-        <p className="text-center text-sm text-muted">{t.crew}</p>
-      </div>
-    </main>
+      {trips.length ? (
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {trips.map((trip) => (
+            <li key={trip.id}>
+              <Link href={`/trips/${trip.id}`} className="block h-full rounded-3xl bg-card p-5">
+                <p className="text-lg font-bold break-words">{trip.name}</p>
+                <p className="line-clamp-2 text-muted">{trip.description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="rounded-3xl border-2 border-dashed border-accent/40 px-6 py-12 text-center">
+          <p className="text-lg font-bold">{t.noTrips}</p>
+          <p className="text-muted">{t.noTripsHint}</p>
+        </div>
+      )}
+    </>
   );
 }

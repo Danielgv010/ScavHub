@@ -3,6 +3,7 @@ import { geoArea, geoNaturalEarth1, geoPath } from "d3-geo";
 import { select } from "d3-selection";
 import { zoom, zoomIdentity } from "d3-zoom";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useToast } from "@/components/toast";
 import { useI18n } from "@/features/i18n/provider";
 import { setMark } from "./actions";
 import { PARENTS } from "./parents";
@@ -27,6 +28,7 @@ async function load(file: string): Promise<Place[]> {
 
 export function WorldMap({ initial }: { initial: Record<string, Status> }) {
   const { t, locale } = useI18n();
+  const toast = useToast();
   const lang = locale === "es-ES" ? "es" : "en";
   const [marks, setMarks] = useState(initial);
   const [world, setWorld] = useState<Place[]>([]);
@@ -107,7 +109,7 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
       setMarks(({ [code]: _, ...rest }) => (s ? { ...rest, [code]: s } : rest));
     apply(status);
     setError("");
-    try { await setMark(code, status); } catch { apply(previous); setError(t.saveError); }
+    try { await setMark(code, status); toast(t.savedChanges); } catch { apply(previous); setError(t.saveError); }
   }
   const fill = (id: string) => {
     if (mixed.some((m) => m.id === id)) return `url(#mix-${id})`;
