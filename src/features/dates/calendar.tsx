@@ -15,13 +15,13 @@ export function Calendar({ locale, initial, day }: { locale: string; initial: st
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <button type="button" aria-label="‹" className="size-10 text-xl" onClick={() => setOffset(offset - 1)}>‹</button>
-        <strong className="capitalize">{format(first, { month: "long", year: "numeric" })}</strong>
-        <button type="button" aria-label="›" className="size-10 text-xl" onClick={() => setOffset(offset + 1)}>›</button>
+        <button type="button" aria-label="‹" className="size-9 rounded-full text-xl hover:bg-card" onClick={() => setOffset(offset - 1)}>‹</button>
+        <strong className="font-serif text-lg font-normal capitalize">{format(first, { month: "long", year: "numeric" })}</strong>
+        <button type="button" aria-label="›" className="size-9 rounded-full text-xl hover:bg-card" onClick={() => setOffset(offset + 1)}>›</button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-sm">
         {Array.from({ length: 7 }, (_, i) => (
-          <span key={`w${i}`} className="text-muted">{format(new Date(Date.UTC(2024, 0, 1 + i)), { weekday: "narrow" })}</span>
+          <span key={`w${i}`} className="text-xs text-muted">{format(new Date(Date.UTC(2024, 0, 1 + i)), { weekday: "narrow" })}</span>
         ))}
         {Array.from({ length: blanks }, (_, i) => <span key={`b${i}`} />)}
         {Array.from({ length }, (_, i) => <div key={i} className="h-10">{day(iso(y, m, i + 1), i + 1)}</div>)}

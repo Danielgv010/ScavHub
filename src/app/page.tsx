@@ -1,35 +1,23 @@
-import Link from "next/link";
-import { requireSession } from "@/features/auth/session";
+import { redirect } from "next/navigation";
+import { Scene } from "@/components/scene";
+import { SignInButton } from "@/features/auth/sign-in-button";
+import { getSession } from "@/features/auth/session";
 import { getI18n } from "@/features/i18n/server";
-import { listTrips } from "@/features/trips/queries";
 
-export default async function Home() {
-  const { user } = await requireSession();
+export default async function SignIn({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  if (await getSession()) redirect("/home");
   const { t } = await getI18n();
-  const trips = await listTrips(user.id);
+  const { error } = await searchParams;
   return (
-    <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold">{t.hi.replace("{name}", user.name)}</h1>
-        <Link href="/trips/new" className="rounded-2xl bg-accent px-5 py-3 font-semibold text-on-accent">{t.newTrip}</Link>
+    <main className="grid min-h-dvh grid-rows-[55dvh_1fr] bg-surface md:grid-cols-[3fr_2fr] md:grid-rows-1">
+      <div className="relative">
+        <Scene seed="welcome" className="absolute inset-0 size-full" />
       </div>
-      {trips.length ? (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {trips.map((trip) => (
-            <li key={trip.id}>
-              <Link href={`/trips/${trip.id}`} className="block h-full rounded-3xl bg-card p-5">
-                <p className="text-lg font-bold break-words">{trip.name}</p>
-                <p className="line-clamp-2 text-muted">{trip.description}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="rounded-3xl border-2 border-dashed border-accent/40 px-6 py-12 text-center">
-          <p className="text-lg font-bold">{t.noTrips}</p>
-          <p className="text-muted">{t.noTripsHint}</p>
-        </div>
-      )}
-    </>
+      <div className="flex flex-col items-center justify-center gap-8 p-8 text-center">
+        <h1 className="text-5xl">ScavHub</h1>
+        {error && <p role="alert" className="text-danger">{t.signInError}</p>}
+        <SignInButton />
+      </div>
+    </main>
   );
 }

@@ -15,18 +15,18 @@ export function Breakdown({ t, locale, start, length, people, byPerson }: Props)
   return (
     <>
     <p className="mt-1 flex gap-4 text-xs">
-      {[["#2e9e6b", t.canGo], ["#d9605a", t.cannotGo]].map(([color, text]) => (
+      {[["var(--yes)", t.canGo], ["var(--no)", t.cannotGo]].map(([color, text]) => (
         <span key={color} className="flex items-center gap-1.5"><span className="size-3 rounded-full" style={{ background: color }} />{text}</span>
       ))}
     </p>
-    <ul className="mt-2 flex flex-col gap-3">
+    <ul className="mt-2 flex flex-col divide-y divide-line">
       {people.map((p) => {
         const free = byPerson.get(p.id);
         return (
-          <li key={p.id} className="rounded-xl bg-bg p-3">
+          <li key={p.id} className="py-3">
             <div className="flex items-center gap-2">
               <Avatar name={p.name} image={p.image} size={28} />
-              <span className="flex-1 font-semibold">{p.name}</span>
+              <span className="flex-1 font-medium">{p.name}</span>
               {free ? <strong>{days.filter((d) => free.has(d)).length}/{length}</strong> : <span className="text-sm text-muted">{t.daysPending}</span>}
             </div>
             <ul className="mt-2 grid grid-cols-7 gap-1 text-center text-xs">
@@ -35,7 +35,7 @@ export function Breakdown({ t, locale, start, length, people, byPerson }: Props)
                 const state = !free ? t.daysPending : can ? t.canGo : t.cannotGo;
                 return (
                   <li key={d} title={`${label(d, { weekday: "long", day: "numeric", month: "long" })}: ${state}`}
-                    className={`rounded-lg py-1 leading-tight ${!free ? "bg-card text-muted" : can ? "bg-[#2e9e6b] text-[#0f1d29]" : "bg-[#d9605a] text-[#0f1d29]"}`}>
+                    className={`rounded-lg py-1 leading-tight ${!free ? "bg-card text-muted" : can ? "bg-yes text-fg" : "bg-no text-fg"}`}>
                     <span className="block">{label(d, { weekday: "narrow" })}</span>
                     <strong className={`block text-sm ${free && !can ? "line-through" : ""}`}>{label(d, { day: "numeric" })}</strong>
                     <span className="sr-only">{state}</span>

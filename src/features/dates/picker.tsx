@@ -17,21 +17,21 @@ export function Picker({ tripId, saved, min, lockedStart }: { tripId: string; sa
     setDays(next);
   };
   return (
-    <section className="flex flex-col gap-3 rounded-3xl bg-card p-4">
-      <h3 className="font-bold">{t.myDays}</h3>
+    <section className="flex flex-col gap-3">
+      <h3 className="text-lg">{t.myDays}</h3>
       <Calendar locale={locale} initial={lockedStart ?? min} day={(date, n) => (
         <button type="button" disabled={locked || date < min} aria-pressed={days.has(date)} onClick={() => toggle(date)}
-          className="h-10 w-full rounded-lg bg-bg disabled:opacity-40 aria-pressed:disabled:opacity-100 aria-pressed:bg-accent aria-pressed:text-on-accent">{n}</button>
+          className="mx-auto block size-10 rounded-full enabled:hover:bg-card disabled:opacity-40 aria-pressed:disabled:opacity-100 aria-pressed:bg-accent aria-pressed:text-on-accent">{n}</button>
       )} />
       {locked ? (
         <p className="enter mt-auto text-sm text-muted">{t.lockedHint}</p>
       ) : (
       <div className="enter mt-auto flex gap-2">
-        <button className="btn flex-1 bg-accent text-on-accent" disabled={pending}
+        <button className="btn flex-1 bg-fg text-bg" disabled={pending}
           onClick={() => start(async () => {
             try { await saveDays(tripId, [...days]); toast(t.sent); } catch { toast(t.actionError, true); }
           })}>{t.send} ({days.size})</button>
-        <button className="btn" onClick={() => setDays(new Set())}>{t.clearDays}</button>
+        <button className="btn border border-line" onClick={() => setDays(new Set())}>{t.clearDays}</button>
       </div>
       )}
     </section>

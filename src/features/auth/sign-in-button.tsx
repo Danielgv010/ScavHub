@@ -6,7 +6,7 @@ export function SignInButton() {
   const { t } = useI18n();
   return (
     <button
-      className="btn bg-accent text-on-accent"
+      className="btn bg-fg text-bg"
       onClick={() =>
         authClient.signIn.social({ provider: "discord", callbackURL: "/home", errorCallbackURL: "/" })
       }

@@ -12,15 +12,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { t } = await getI18n();
   return (
     <ToastProvider>
-    <div className="mx-auto max-w-5xl px-6">
-      <header className="flex h-20 items-center gap-6">
-        <strong className="text-lg">ScavHub</strong>
-        <nav className="flex flex-1 gap-4">
+    <div className="mx-auto max-w-4xl px-6 pb-16">
+      <header className="flex h-20 items-center gap-8 border-b border-line">
+        <strong className="font-serif text-xl font-medium">ScavHub</strong>
+        <nav className="flex flex-1 gap-4 text-sm text-muted">
           {nav.map((n) => <Link key={n.href} href={n.href}>{t[n.key]}</Link>)}
         </nav>
         <Link href="/profile" aria-label={t.profile}><Avatar name={user.name} image={user.image} /></Link>
       </header>
-      <main className="py-8">{children}</main>
+      <main className="py-10">{children}</main>
     </div>
     </ToastProvider>
   );

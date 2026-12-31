@@ -8,10 +8,10 @@ export default async function NewTrip() {
   await requireSession();
   const { t } = await getI18n();
   return (
-    <ActionForm success={t.tripCreated} action={createTrip} className="mx-auto flex max-w-xl flex-col gap-4">
-      <h1 className="text-3xl font-extrabold">{t.newTrip}</h1>
+    <ActionForm success={t.tripCreated} action={createTrip} className="mx-auto flex max-w-md flex-col gap-5">
+      <h1 className="text-4xl">{t.newTrip}</h1>
       <TripFields t={t} />
-      <button className="btn bg-accent text-on-accent">{t.create}</button>
+      <button className="btn bg-fg text-bg">{t.create}</button>
     </ActionForm>
   );
 }

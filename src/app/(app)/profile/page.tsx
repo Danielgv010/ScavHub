@@ -17,33 +17,33 @@ export default async function Profile() {
   const since = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(user.createdAt);
   return (
     <>
-      <h1 className="mb-6 text-3xl font-extrabold">{t.profile}</h1>
-      <div className="grid gap-8 md:grid-cols-2 md:items-start">
-        <section className="rounded-3xl bg-card">
-          <div className="flex items-center gap-4 p-6">
+      <h1 className="mb-10 text-4xl md:text-5xl">{t.profile}</h1>
+      <div className="grid gap-10 md:grid-cols-2 md:items-start">
+        <section className="rounded-2xl border border-line bg-surface px-5">
+          <div className="flex items-center gap-4 py-6">
             <Avatar name={user.name} image={user.image} size={64} />
             <div>
-              <p className="text-xl font-bold">{user.name}</p>
+              <p className="font-serif text-2xl">{user.name}</p>
               <p className="text-sm text-muted">@{user.username} {t.onDiscord}</p>
             </div>
           </div>
-          <p className="flex justify-between border-t-2 border-dashed border-accent/30 p-6">
+          <p className="flex justify-between border-t border-line py-4 text-sm">
             <span className="text-muted">{t.since}</span><span>{since}</span>
           </p>
           <AccountActions />
         </section>
         <div className="flex flex-col gap-6">
           <section>
-            <h2 className="mb-2 font-bold">{t.theme}</h2>
+            <h2 className="mb-3 text-lg">{t.theme}</h2>
             <ThemePicker />
           </section>
           <section>
-            <h2 className="mb-2 font-bold">{t.language}</h2>
+            <h2 className="mb-3 text-lg">{t.language}</h2>
             <LanguagePicker />
           </section>
         </div>
       </div>
-      <div className="mt-10">
+      <div className="section mt-10">
         <WorldMap initial={Object.fromEntries(marks.map((m) => [m.code, m.status as Status]))} />
       </div>
     </>

@@ -99,7 +99,7 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
     }
     return Object.entries(found).map(([id, statuses]) => ({
       id,
-      colors: [marks[id] ? COLORS[marks[id]] : "var(--card)", ...[...statuses].map((x) => COLORS[x])],
+      colors: [marks[id] ? COLORS[marks[id]] : "var(--land)", ...[...statuses].map((x) => COLORS[x])],
     }));
   }, [marks]);
   async function mark(status: Status | null) {
@@ -114,26 +114,26 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
   const fill = (id: string) => {
     if (mixed.some((m) => m.id === id)) return `url(#mix-${id})`;
     const s = marks[id] ?? (open?.some((p) => p.properties.id === id) ? marks[country!.properties.id] : undefined);
-    return s ? COLORS[s] : "var(--card)";
+    return s ? COLORS[s] : "var(--land)";
   };
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold">{t.map}</h2>
+      <h2 className="heading">{t.map}</h2>
       <div className="relative">
       <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex gap-2">
         <select
           aria-label={t.pick}
-          className="pointer-events-auto h-10 min-w-0 max-w-60 flex-1 rounded-xl border border-accent/30 bg-bg px-3"
+          className="pointer-events-auto h-10 min-w-0 max-w-60 flex-1 rounded-full border border-line bg-surface px-4 text-sm"
           value={country?.properties.id ?? ""}
           onChange={(e) => pickCountry(world.find((p) => p.properties.id === e.target.value) ?? null)}
         >
           <option value="">{t.pick}</option>
           {countries.map((p) => <option key={p.properties.id} value={p.properties.id}>{p.properties[lang]}</option>)}
         </select>
-        {country && <button className="pointer-events-auto ml-auto h-10 rounded-xl border border-accent bg-bg px-3" onClick={() => { back(); setCountry(null); }}>{t.world}</button>}
+        {country && <button className="pointer-events-auto ml-auto h-10 rounded-full border border-line bg-bg px-4 text-sm" onClick={() => { back(); setCountry(null); }}>{t.world}</button>}
       </div>
-      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="block aspect-[3/4] w-full touch-none rounded-3xl border border-accent/30 md:aspect-[960/520]">
+      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="block aspect-[3/4] w-full touch-none rounded-2xl border border-line bg-sea md:aspect-[960/520]">
         <defs>
           {/* Mixed tags: one fixed band per colour, which scales with the country. */}
           {mixed.map(({ id, colors }) => {
@@ -159,7 +159,7 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
                 key={(isRegion ? "r:" : "c:") + id}
                 d={d}
                 fill={fill(id)}
-                stroke="var(--muted)"
+                stroke="var(--border)"
                 strokeWidth={0.5}
                 vectorEffect="non-scaling-stroke"
                 className="cursor-pointer"
@@ -173,7 +173,7 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
             );
           })}
           {[
-            { place: country, color: "#3b9eff", width: 3.5 },
+            { place: country, color: "var(--accent)", width: 2 },
             { place: region, color: "var(--fg)", width: 2 },
           ].map(({ place, color, width }) => place && (
             <path
@@ -190,7 +190,7 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
         </g>
       </svg>
       {selected && (
-        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2 rounded-2xl border border-accent/30 bg-bg/95 p-3 text-sm">
+        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface/95 shadow-sm p-3 text-sm">
           <strong className="w-full">
             {region && (
               <button className="text-accent underline" onClick={() => setRegion(null)}>{country!.properties[lang]}</button>
@@ -202,7 +202,7 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
               key={s}
               aria-pressed={marks[selected.properties.id] === s}
               onClick={() => mark(s)}
-              className="flex h-9 items-center gap-2 rounded-xl border-2 border-transparent bg-card px-3 aria-pressed:border-fg"
+              className="flex h-9 items-center gap-2 rounded-full border border-line px-3 aria-pressed:border-fg aria-pressed:bg-card"
             >
               <span className="size-3 rounded-full" style={{ background: COLORS[s] }} />{t[s]}
             </button>
