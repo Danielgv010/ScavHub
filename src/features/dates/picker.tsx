@@ -24,9 +24,9 @@ export function Picker({ tripId, saved, min, lockedStart }: { tripId: string; sa
           className="h-10 w-full rounded-lg bg-bg disabled:opacity-40 aria-pressed:disabled:opacity-100 aria-pressed:bg-accent aria-pressed:text-on-accent">{n}</button>
       )} />
       {locked ? (
-        <p className="mt-auto text-sm text-muted">{t.lockedHint}</p>
+        <p className="enter mt-auto text-sm text-muted">{t.lockedHint}</p>
       ) : (
-      <div className="mt-auto flex gap-2">
+      <div className="enter mt-auto flex gap-2">
         <button className="btn flex-1 bg-accent text-on-accent" disabled={pending}
           onClick={() => start(async () => {
             try { await saveDays(tripId, [...days]); toast(t.sent); } catch { toast(t.actionError, true); }

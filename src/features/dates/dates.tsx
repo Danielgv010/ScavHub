@@ -45,12 +45,17 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
   return (
     <section className="flex flex-col gap-4 md:col-span-2">
       <h2 className="text-2xl font-extrabold">{t.dates}</h2>
-      {locked && length && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-accent p-4 text-on-accent">
+      {/* Always mounted, so the space opens and closes smoothly. */}
+      <div className={`grid transition-all duration-300 ${locked ? "grid-rows-[1fr]" : "-mb-4 grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden">
+        {locked && length && (
+        <div className="enter flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-accent p-4 text-on-accent">
           <a href="#locked-period" className="flex-1 font-bold underline-offset-4 hover:underline">{t.locked}: {range(locked, addDays(locked, length - 1))} ↓</a>
           {plan && <ActionForm success={t.unlockedToast} action={lockDates.bind(null, trip.id, null)}><button className="underline">{t.unlock}</button></ActionForm>}
         </div>
       )}
+        </div>
+      </div>
       {plan ? (
         <ActionForm success={t.lengthSaved} action={setDuration.bind(null, trip.id)} className="flex flex-wrap items-center gap-2">
           <label htmlFor="duration" className="font-semibold">{t.length}</label>
@@ -71,8 +76,8 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
           const mine = votes.find((v) => v.start === p.start && v.userId === userId)?.value;
           return (
             <li key={p.start} id={p.start === locked ? "locked-period" : undefined}
-              className={`flex scroll-mt-4 flex-wrap items-center gap-3 rounded-2xl bg-card p-4 ${p.start === locked ? "ring-4 ring-[#e0a83a]" : ""}`}>
-              {p.start === locked && <span className="basis-full text-xs font-bold tracking-wide text-[#e0a83a] uppercase">{t.locked}</span>}
+              className={`transition-shadow duration-500 flex scroll-mt-4 flex-wrap items-center gap-3 rounded-2xl bg-card p-4 ${p.start === locked ? "ring-4 ring-[#e0a83a]" : ""}`}>
+              {p.start === locked && <span className="enter basis-full text-xs font-bold tracking-wide text-[#e0a83a] uppercase">{t.locked}</span>}
               <strong className="basis-full sm:basis-0 sm:flex-1">{i + 1}. {range(p.start, p.end)}</strong>
               <div className="order-last flex basis-full flex-col gap-2">
                 <div className="flex items-center gap-3 text-sm">

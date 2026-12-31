@@ -11,7 +11,7 @@ import { ROLES, type Role } from "./roles";
 import { input } from "./trip-fields";
 
 const segments = "flex gap-1 rounded-xl bg-card p-1 text-xs font-semibold";
-const segment = "flex h-8 w-full items-center justify-center rounded-lg px-1";
+const segment = "flex h-8 w-full items-center justify-center rounded-lg px-1 transition-colors duration-300";
 
 export async function People({ t, tripId, creatorId, manage }: { t: Dictionary; tripId: string; creatorId: string; manage: boolean }) {
   const { people, others } = await getPeople(tripId, creatorId);
@@ -25,7 +25,7 @@ export async function People({ t, tripId, creatorId, manage }: { t: Dictionary; 
         {people.map((p) => {
           const creator = p.id === creatorId;
           return (
-            <li key={p.id} className="flex flex-col gap-3 rounded-2xl bg-bg p-3">
+            <li key={p.id} className="enter flex flex-col gap-3 rounded-2xl bg-bg p-3">
               <div className="flex items-center gap-3">
                 <Avatar name={p.name} image={p.image} size={40} />
                 <div className="min-w-0 flex-1">
