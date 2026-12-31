@@ -8,3 +8,4 @@
 }
 @layer base { body { background: var(--bg); color: var(--fg); } button { cursor: pointer; } }
 @layer components { .btn { @apply h-13 rounded-2xl px-6 font-semibold; } }
+@layer base { html { scroll-behavior: smooth; } }

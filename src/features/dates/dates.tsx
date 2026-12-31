@@ -9,7 +9,7 @@ import { can, type Access } from "@/features/trips/roles";
 import { Breakdown } from "./breakdown";
 import { lockDates, setDuration, vote } from "./actions";
 import { Heatmap } from "./heatmap";
-import { addDays, rankPeriods, today } from "./logic";
+import { addDays, rankPeriods, scorePeriod, today } from "./logic";
 import { Picker } from "./picker";
 
 type Trip = NonNullable<Awaited<ReturnType<typeof getTrip>>>;
@@ -36,6 +36,10 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
   const plan = can(trip.access, "plan");
   const participate = can(trip.access, "participate");
   const locked = trip.lockedStart;
+  // The locked period must stay listed even if it drops out of the top ones.
+  if (locked && length && !periods.some((p) => p.start === locked)) {
+    periods.push(scorePeriod([...byPerson.values()], locked, length));
+  }
   const from = locked ?? periods[0]?.start;
 
   return (
@@ -43,7 +47,7 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
       <h2 className="text-2xl font-extrabold">{t.dates}</h2>
       {locked && length && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-accent p-4 text-on-accent">
-          <strong>{t.locked}: {range(locked, addDays(locked, length - 1))}</strong>
+          <a href="#locked-period" className="flex-1 font-bold underline-offset-4 hover:underline">{t.locked}: {range(locked, addDays(locked, length - 1))} ↓</a>
           {plan && <ActionForm success={t.unlockedToast} action={lockDates.bind(null, trip.id, null)}><button className="underline">{t.unlock}</button></ActionForm>}
         </div>
       )}
@@ -58,7 +62,7 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
       )}
       <div className="grid gap-4 md:grid-cols-2">
         {participate && !locked && <Picker tripId={trip.id} saved={[...(byPerson.get(userId) ?? [])]} min={today()} />}
-        <Heatmap key={from} counts={counts} people={byPerson.size} from={from} to={from && length ? addDays(from, length - 1) : undefined} initial={from ?? today()} />
+        <Heatmap key={from} locked={!!locked} counts={counts} people={byPerson.size} from={from} to={from && length ? addDays(from, length - 1) : undefined} initial={from ?? today()} />
       </div>
       <h3 className="text-xl font-bold">{t.best}</h3>
       {!periods.length && <p className="text-muted">{length ? t.noData : t.waitLength}</p>}
@@ -66,7 +70,9 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
         {periods.map((p, i) => {
           const mine = votes.find((v) => v.start === p.start && v.userId === userId)?.value;
           return (
-            <li key={p.start} className="flex flex-wrap items-center gap-3 rounded-2xl bg-card p-4">
+            <li key={p.start} id={p.start === locked ? "locked-period" : undefined}
+              className={`flex scroll-mt-4 flex-wrap items-center gap-3 rounded-2xl bg-card p-4 ${p.start === locked ? "ring-4 ring-[#e0a83a]" : ""}`}>
+              {p.start === locked && <span className="basis-full text-xs font-bold tracking-wide text-[#e0a83a] uppercase">{t.locked}</span>}
               <strong className="basis-full sm:basis-0 sm:flex-1">{i + 1}. {range(p.start, p.end)}</strong>
               <div className="order-last flex basis-full flex-col gap-2">
                 <div className="flex items-center gap-3 text-sm">
