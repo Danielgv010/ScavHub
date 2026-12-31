@@ -1,3 +1,4 @@
+import { ToastProvider } from "@/components/toast";
 import { getI18n } from "@/features/i18n/server";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
@@ -10,6 +11,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { user } = await requireSession();
   const { t } = await getI18n();
   return (
+    <ToastProvider>
     <div className="mx-auto max-w-5xl px-6">
       <header className="flex h-20 items-center gap-6">
         <strong className="text-lg">ScavHub</strong>
@@ -20,5 +22,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </header>
       <main className="py-8">{children}</main>
     </div>
+    </ToastProvider>
   );
 }
