@@ -11,8 +11,14 @@ type Props = {
 /** For one period: how many of its days each person is free, and which ones. */
 export function Breakdown({ t, locale, start, length, people, byPerson }: Props) {
   const days = Array.from({ length }, (_, i) => addDays(start, i));
-  const label = (d: string) => new Date(d).toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const label = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d).toLocaleDateString(locale, { ...o, timeZone: "UTC" });
   return (
+    <>
+    <p className="mt-1 flex gap-4 text-xs">
+      {[["#2e9e6b", t.canGo], ["#d9605a", t.cannotGo]].map(([color, text]) => (
+        <span key={color} className="flex items-center gap-1.5"><span className="size-3 rounded-full" style={{ background: color }} />{text}</span>
+      ))}
+    </p>
     <ul className="mt-2 flex flex-col gap-3">
       {people.map((p) => {
         const free = byPerson.get(p.id);
@@ -23,16 +29,24 @@ export function Breakdown({ t, locale, start, length, people, byPerson }: Props)
               <span className="flex-1 font-semibold">{p.name}</span>
               {free ? <strong>{days.filter((d) => free.has(d)).length}/{length}</strong> : <span className="text-sm text-muted">{t.daysPending}</span>}
             </div>
-            {free && (
-              <ul className="mt-2 flex flex-wrap gap-1 text-xs">
-                {days.filter((d) => free.has(d)).map((d) => (
-                  <li key={d} className="rounded-lg bg-accent px-2 py-1 text-on-accent">{label(d)}</li>
-                ))}
-              </ul>
-            )}
+            <ul className="mt-2 grid grid-cols-7 gap-1 text-center text-xs">
+              {days.map((d) => {
+                const can = free?.has(d);
+                const state = !free ? t.daysPending : can ? t.canGo : t.cannotGo;
+                return (
+                  <li key={d} title={`${label(d, { weekday: "long", day: "numeric", month: "long" })}: ${state}`}
+                    className={`rounded-lg py-1 leading-tight ${!free ? "bg-card text-muted" : can ? "bg-[#2e9e6b] text-[#0f1d29]" : "bg-[#d9605a] text-[#0f1d29]"}`}>
+                    <span className="block">{label(d, { weekday: "narrow" })}</span>
+                    <strong className={`block text-sm ${free && !can ? "line-through" : ""}`}>{label(d, { day: "numeric" })}</strong>
+                    <span className="sr-only">{state}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </li>
         );
       })}
     </ul>
+    </>
   );
 }

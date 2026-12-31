@@ -1,4 +1,5 @@
 const en = {
+  canGo: "Can go", cannotGo: "Can’t go",
   who: "Who can make it", daysSent: "Days sent", daysPending: "Not sent yet",
   savedChanges: "Changes saved", tripCreated: "Trip created", tripDeleted: "Trip deleted", roleSaved: "Role saved",
   removed: "Person removed", added: "Person added", lengthSaved: "Trip length saved", voteSaved: "Vote saved",
@@ -26,6 +27,7 @@ const en = {
   person: "Choose a person", add: "Add", remove: "Remove", nobody: "Nobody else to add yet. Friends appear here after signing in once.",
 };
 const es: typeof en = {
+  canGo: "Puede", cannotGo: "No puede",
   who: "Quién puede ir", daysSent: "Días enviados", daysPending: "Sin enviar",
   savedChanges: "Cambios guardados", tripCreated: "Viaje creado", tripDeleted: "Viaje eliminado", roleSaved: "Rol guardado",
   removed: "Persona eliminada", added: "Persona añadida", lengthSaved: "Duración guardada", voteSaved: "Voto guardado",
