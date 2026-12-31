@@ -19,23 +19,19 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
   const { t } = await getI18n();
 
   return (
-    <div className="flex flex-col gap-6">
-      <header className="overflow-hidden rounded-3xl bg-card">
-        <div aria-hidden className="relative h-20 overflow-hidden">
-          <div className="absolute top-5 right-10 size-12 rounded-full bg-bg" />
-          <div className="absolute inset-x-0 bottom-0 h-7 bg-accent" />
-        </div>
-        <div className="flex flex-wrap items-start gap-3 p-6">
+    <div className="flex flex-col gap-10">
+      <header>
+        <div className="flex flex-wrap items-start gap-4">
           <div className="min-w-0 flex-1 basis-56">
-            <h1 className="text-3xl font-extrabold break-words md:text-4xl">{trip.name}</h1>
-            {trip.description && <p className="mt-2 text-muted whitespace-pre-line break-words">{trip.description}</p>}
+            <h1 className="text-4xl break-words md:text-5xl">{trip.name}</h1>
+            {trip.description && <p className="mt-3 max-w-prose text-muted whitespace-pre-line break-words">{trip.description}</p>}
           </div>
-          <div className="flex gap-2 [&>button]:bg-bg">
+          <div className="flex gap-2">
             {can(trip.access, "edit") && (
               <Modal label={t.edit} title={t.edit} icon={<Pencil />}>
                 <ActionForm action={updateTrip.bind(null, id)} success={t.savedChanges} className="flex flex-col gap-3">
                   <TripFields t={t} name={trip.name} description={trip.description} />
-                  <button className="btn bg-accent text-on-accent">{t.save}</button>
+                  <button className="btn bg-fg text-bg">{t.save}</button>
                 </ActionForm>
               </Modal>
             )}

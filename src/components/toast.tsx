@@ -19,7 +19,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <div role="status" className="pointer-events-none fixed inset-x-4 bottom-6 z-50 flex justify-center">
         {toast && (
-          <p className={`enter flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold shadow-lg ${toast.error ? "bg-danger text-bg" : "bg-fg text-bg"}`}>
+          <p className={`enter flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium shadow-lg ${toast.error ? "bg-danger text-bg" : "bg-fg text-bg"}`}>
             {!toast.error && <Check />}{toast.message}
           </p>
         )}

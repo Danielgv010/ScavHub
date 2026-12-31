@@ -3,7 +3,7 @@ import { useI18n } from "@/features/i18n/provider";
 import { useState } from "react";
 import { authClient } from "@/features/auth/client";
 
-const small = "h-11 rounded-xl px-5 font-semibold";
+const small = "btn";
 
 export function AccountActions() {
   const { t } = useI18n();
@@ -23,7 +23,7 @@ export function AccountActions() {
   }
 
   return (
-    <div className="flex flex-col gap-3 border-t-2 border-dashed border-accent/30 p-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-t border-line py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       {confirming ? (
         <>
           <p className="w-full">{t.delWarn}</p>
@@ -32,7 +32,7 @@ export function AccountActions() {
         </>
       ) : (
         <>
-          <button className={`${small} border border-accent text-accent`} onClick={signOut}>{t.signOut}</button>
+          <button className={`${small} border border-line`} onClick={signOut}>{t.signOut}</button>
           <button className={`${small} text-danger`} onClick={() => setConfirming(true)}>{t.del}</button>
         </>
       )}

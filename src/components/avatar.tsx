@@ -3,7 +3,7 @@ export function Avatar({ name, image, size = 44 }: { name: string; image?: strin
   return image ? (
     <img src={image} alt="" style={style} className="rounded-full" />
   ) : (
-    <span style={style} className="grid place-items-center rounded-full bg-accent font-extrabold text-on-accent">
+    <span style={style} className="grid place-items-center rounded-full border border-line bg-card font-serif text-fg">
       {name[0]}
     </span>
   );

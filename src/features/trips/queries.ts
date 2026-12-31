@@ -7,7 +7,7 @@ const mine = (userId: string) => and(eq(tripMember.tripId, trip.id), eq(tripMemb
 const visible = (userId: string) => or(eq(trip.createdBy, userId), isNotNull(tripMember.userId));
 
 export function listTrips(userId: string) {
-  return db.select({ id: trip.id, name: trip.name, description: trip.description })
+  return db.select({ id: trip.id, name: trip.name, description: trip.description, duration: trip.duration, lockedStart: trip.lockedStart })
     .from(trip).leftJoin(tripMember, mine(userId)).where(visible(userId)).orderBy(desc(trip.createdAt));
 }
 

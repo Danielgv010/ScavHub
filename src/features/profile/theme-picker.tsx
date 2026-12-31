@@ -9,13 +9,13 @@ export function ThemePicker() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   return (
-    <div className="flex gap-1 rounded-2xl bg-card p-1">
+    <div key={String(mounted)} className="seg">
       {(["light", "dark", "system"] as const).map((t) => (
         <button
           key={t}
           aria-pressed={mounted && theme === t}
           onClick={() => setTheme(t)}
-          className="h-11 flex-1 rounded-xl font-semibold aria-pressed:bg-accent aria-pressed:text-on-accent"
+          className="seg-item h-9"
         >
           {text[t]}
         </button>

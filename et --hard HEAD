@@ -1,0 +1,17 @@
+[33m9d571c4[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mchore/redesign[m[33m, [m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m Merge pull request #5 from Danielgv010/feat/date-proposals
+[33m5b7acdb[m[33m ([m[1;31morigin/feat/date-proposals[m[33m, [m[1;32mfeat/date-proposals[m[33m)[m add: animations for role changes, expanding panels, dialogs and date locking
+[33m4c58e5d[m add: locked dates view with highlighted period, jump link and read-only calendar, plus redesigned trip header and one-tap role management
+[33m30284fd[m update: trip header and people layout / highlight locked dates
+[33mfae25ba[m fix: ranking dates squeezed on mobile
+[33m1da7e01[m update: color-coded days per person in period details
+[33m9cef726[m add: trip date planning with availability, ranking, voting and locking
+[33m0c8ec24[m Merge pull request #4 from Danielgv010/chore/encrypt-tokens
+[33mac650ec[m[33m ([m[1;31morigin/chore/encrypt-tokens[m[33m, [m[1;32mchore/encrypt-tokens[m[33m)[m add: encrypt Discord tokens
+[33m4afa2f7[m Merge pull request #3 from Danielgv010/feat/trips
+[33meb50672[m[33m ([m[1;31morigin/feat/trips[m[33m)[m add: trip member roles
+[33m8dda73c[m add: trips with create, edit, delete
+[33m8859bca[m Merge pull request #2 from Danielgv010/chore/rename-scavhub
+[33me1dc43c[m[33m ([m[1;31morigin/chore/rename-scavhub[m[33m, [m[1;32mchore/rename-scavhub[m[33m)[m update: rename app to ScavHub / new favicon
+[33m15d07cd[m Merge pull request #1 from Danielgv010/feat/map-and-languages
+[33mfa14e56[m[33m ([m[1;31morigin/feat/map-and-languages[m[33m)[m add: world map / language selection / profile updates
+[33m68eef62[m add: blank home page / discord login / profile page / theme customization
