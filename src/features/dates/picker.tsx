@@ -5,9 +5,10 @@ import { useI18n } from "@/features/i18n/provider";
 import { saveDays } from "./actions";
 import { Calendar } from "./calendar";
 
-export function Picker({ tripId, saved, min }: { tripId: string; saved: string[]; min: string }) {
+export function Picker({ tripId, saved, min, lockedStart }: { tripId: string; saved: string[]; min: string; lockedStart: string | null }) {
+  const locked = lockedStart !== null;
   const { t, locale } = useI18n();
-  const [days, setDays] = useState(() => new Set(saved.filter((d) => d >= min)));
+  const [days, setDays] = useState(() => new Set(saved.filter((d) => locked || d >= min)));
   const toast = useToast();
   const [pending, start] = useTransition();
   const toggle = (d: string) => {
@@ -18,10 +19,13 @@ export function Picker({ tripId, saved, min }: { tripId: string; saved: string[]
   return (
     <section className="flex flex-col gap-3 rounded-3xl bg-card p-4">
       <h3 className="font-bold">{t.myDays}</h3>
-      <Calendar locale={locale} initial={min} day={(date, n) => (
-        <button type="button" disabled={date < min} aria-pressed={days.has(date)} onClick={() => toggle(date)}
-          className="h-10 w-full rounded-lg bg-bg disabled:opacity-30 aria-pressed:bg-accent aria-pressed:text-on-accent">{n}</button>
+      <Calendar locale={locale} initial={lockedStart ?? min} day={(date, n) => (
+        <button type="button" disabled={locked || date < min} aria-pressed={days.has(date)} onClick={() => toggle(date)}
+          className="h-10 w-full rounded-lg bg-bg disabled:opacity-40 aria-pressed:disabled:opacity-100 aria-pressed:bg-accent aria-pressed:text-on-accent">{n}</button>
       )} />
+      {locked ? (
+        <p className="mt-auto text-sm text-muted">{t.lockedHint}</p>
+      ) : (
       <div className="mt-auto flex gap-2">
         <button className="btn flex-1 bg-accent text-on-accent" disabled={pending}
           onClick={() => start(async () => {
@@ -29,6 +33,7 @@ export function Picker({ tripId, saved, min }: { tripId: string; saved: string[]
           })}>{t.send} ({days.size})</button>
         <button className="btn" onClick={() => setDays(new Set())}>{t.clearDays}</button>
       </div>
+      )}
     </section>
   );
 }

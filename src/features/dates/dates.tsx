@@ -61,8 +61,8 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
         <p className="text-muted">{length ? `${t.length}: ${length}` : t.waitLength}</p>
       )}
       <div className="grid gap-4 md:grid-cols-2">
-        {participate && !locked && <Picker tripId={trip.id} saved={[...(byPerson.get(userId) ?? [])]} min={today()} />}
-        <Heatmap key={from} locked={!!locked} counts={counts} people={byPerson.size} from={from} to={from && length ? addDays(from, length - 1) : undefined} initial={from ?? today()} />
+        {participate && <Picker key={`picker-${locked ?? "open"}`} lockedStart={locked} tripId={trip.id} saved={[...(byPerson.get(userId) ?? [])]} min={today()} />}
+        <Heatmap key={`heatmap-${from}`} locked={!!locked} counts={counts} people={byPerson.size} from={from} to={from && length ? addDays(from, length - 1) : undefined} initial={from ?? today()} />
       </div>
       <h3 className="text-xl font-bold">{t.best}</h3>
       {!periods.length && <p className="text-muted">{length ? t.noData : t.waitLength}</p>}
