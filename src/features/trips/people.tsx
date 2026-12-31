@@ -30,15 +30,15 @@ export async function People({ t, tripId, creatorId, manage }: { t: Dictionary; 
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{p.name}</p>
                   {(creator || p.role !== "viewer") && (
-                    <p className={`flex items-center gap-1.5 text-xs ${sent.has(p.id) ? "text-accent" : "text-muted"}`}>
-                      <span className={`size-2 rounded-full ${sent.has(p.id) ? "bg-accent" : "border border-muted"}`} />
+                    <p className={`flex items-center gap-1.5 text-xs ${sent.has(p.id) ? "text-fg" : "text-muted"}`}>
+                      <span className={`size-2 rounded-full ${sent.has(p.id) ? "bg-yes" : "border border-muted"}`} />
                       {sent.has(p.id) ? t.daysSent : t.daysPending}
                     </p>
                   )}
                 </div>
                 {manage && !creator && (
                   <ActionForm action={removeMember.bind(null, tripId, p.id)} success={t.removed}>
-                    <button aria-label={t.remove} title={t.remove} className="grid size-9 place-items-center rounded-full text-danger hover:bg-card"><Trash className="size-4" /></button>
+                    <button aria-label={t.remove} title={t.remove} className="grid size-9 place-items-center rounded-full border border-danger/40 text-danger transition-colors hover:border-danger hover:bg-danger/10"><Trash className="size-4" /></button>
                   </ActionForm>
                 )}
               </div>

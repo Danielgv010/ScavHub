@@ -124,14 +124,14 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
       <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex gap-2">
         <select
           aria-label={t.pick}
-          className="pointer-events-auto h-10 min-w-0 max-w-60 flex-1 rounded-full border border-line bg-surface px-4 text-sm"
+          className="pointer-events-auto h-10 min-w-0 max-w-60 flex-1 rounded-full border border-(--hint) bg-surface px-4 text-sm hover:border-accent"
           value={country?.properties.id ?? ""}
           onChange={(e) => pickCountry(world.find((p) => p.properties.id === e.target.value) ?? null)}
         >
           <option value="">{t.pick}</option>
           {countries.map((p) => <option key={p.properties.id} value={p.properties.id}>{p.properties[lang]}</option>)}
         </select>
-        {country && <button className="pointer-events-auto ml-auto h-10 rounded-full border border-line bg-bg px-4 text-sm" onClick={() => { back(); setCountry(null); }}>{t.world}</button>}
+        {country && <button className="pointer-events-auto ml-auto h-10 rounded-full border border-(--hint) bg-bg px-4 text-sm hover:border-accent" onClick={() => { back(); setCountry(null); }}>{t.world}</button>}
       </div>
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="block aspect-[3/4] w-full touch-none rounded-2xl border border-line bg-sea md:aspect-[960/520]">
         <defs>
@@ -162,7 +162,7 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
                 stroke="var(--border)"
                 strokeWidth={0.5}
                 vectorEffect="non-scaling-stroke"
-                className="cursor-pointer"
+                className="cursor-pointer transition-[filter] hover:brightness-85"
                 onClick={() => {
                   if (isRegion) setRegion(place);
                   else { setRegion(null); setError(""); setCountry(place); }
@@ -202,12 +202,12 @@ export function WorldMap({ initial }: { initial: Record<string, Status> }) {
               key={s}
               aria-pressed={marks[selected.properties.id] === s}
               onClick={() => mark(s)}
-              className="flex h-9 items-center gap-2 rounded-full border border-line px-3 aria-pressed:border-fg aria-pressed:bg-card"
+              className="flex h-9 items-center gap-2 rounded-full border border-(--hint) px-3 transition-colors hover:border-accent hover:bg-(--wash) aria-pressed:border-fg aria-pressed:bg-card"
             >
               <span className="size-3 rounded-full" style={{ background: COLORS[s] }} />{t[s]}
             </button>
           ))}
-          <button className="h-9 px-3 text-muted" onClick={() => mark(null)}>{t.clear}</button>
+          <button className="h-9 px-3 text-accent underline-offset-4 hover:underline" onClick={() => mark(null)}>{t.clear}</button>
         </div>
       )}
       {error && <p role="alert" className="absolute inset-x-3 top-16 rounded-xl bg-bg p-2 text-center text-danger">{error}</p>}

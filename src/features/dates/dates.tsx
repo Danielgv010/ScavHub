@@ -50,8 +50,8 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
         <div className="overflow-hidden">
         {locked && length && (
         <div className="enter flex flex-wrap items-center justify-between gap-2 rounded-xl border border-maybe bg-maybe/15 px-4 py-3">
-          <a href="#locked-period" className="flex-1 font-medium underline-offset-4 hover:underline">{t.locked}: {range(locked, addDays(locked, length - 1))} ↓</a>
-          {plan && <ActionForm success={t.unlockedToast} action={lockDates.bind(null, trip.id, null)}><button className="underline">{t.unlock}</button></ActionForm>}
+          <a href="#locked-period" className="flex-1 font-medium text-accent underline underline-offset-4">{t.locked}: {range(locked, addDays(locked, length - 1))} ↓</a>
+          {plan && <ActionForm success={t.unlockedToast} action={lockDates.bind(null, trip.id, null)}><button className="control h-9 rounded-full px-4 text-sm">{t.unlock}</button></ActionForm>}
         </div>
       )}
         </div>
@@ -60,7 +60,7 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
         <ActionForm success={t.lengthSaved} action={setDuration.bind(null, trip.id)} className="flex flex-wrap items-center gap-2">
           <label htmlFor="duration" className="text-sm font-medium">{t.length}</label>
           <input id="duration" name="duration" type="number" min={1} max={60} required key={length} defaultValue={length ?? ""} className="field w-20" />
-          <button className="btn border border-line">{t.setLength}</button>
+          <button className="btn control">{t.setLength}</button>
         </ActionForm>
       ) : (
         <p className="text-muted">{length ? `${t.length}: ${length}` : t.waitLength}</p>
@@ -71,6 +71,7 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
       </div>
       <h3 className="heading mt-4">{t.best}</h3>
       {!periods.length && <p className="text-muted">{length ? t.noData : t.waitLength}</p>}
+      {periods.length > 0 && (!participate || locked) && <p className="-mb-3 text-sm text-muted">{!participate ? t.viewerVote : t.lockedVote}</p>}
       <ol className="divide-y divide-line border-y border-line">
         {periods.map((p, i) => {
           const mine = votes.find((v) => v.start === p.start && v.userId === userId)?.value;
@@ -91,13 +92,13 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
                   <span><strong>{byPerson.size}/{names.size}</strong> {t.haveSent}</span>
                 </div>
                 <details>
-                  <summary className="cursor-pointer py-1 text-sm font-medium text-accent">{t.who}</summary>
+                  <summary className="w-fit py-1 text-sm font-medium text-accent underline-offset-4 hover:underline">{t.who}</summary>
                   <Breakdown t={t} locale={locale} start={p.start} length={length!} people={eligible} byPerson={byPerson} />
                 </details>
               </div>
               {([[1, ThumbUp, t.like], [-1, ThumbDown, t.dislike]] as const).map(([value, Thumb, label]) => (
                 <ActionForm key={value} success={t.voteSaved} action={vote.bind(null, trip.id, p.start, mine === value ? 0 : value)}>
-                  <button disabled={!participate || !!locked} aria-label={label} aria-pressed={mine === value} title={label} className="flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg">
+                  <button disabled={!participate || !!locked} aria-label={label} aria-pressed={mine === value} title={!participate ? t.viewerVote : locked ? t.lockedVote : label} className="control flex h-10 items-center gap-2 rounded-full px-4 text-sm">
                     <Thumb filled={mine === value} /> {votes.filter((v) => v.start === p.start && v.value === value).length}
                   </button>
                 </ActionForm>

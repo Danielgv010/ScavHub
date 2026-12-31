@@ -15,9 +15,9 @@ export function Calendar({ locale, initial, day }: { locale: string; initial: st
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <button type="button" aria-label="‹" className="size-9 rounded-full text-xl hover:bg-card" onClick={() => setOffset(offset - 1)}>‹</button>
+        <button type="button" aria-label="‹" className="control size-9 rounded-full text-xl" onClick={() => setOffset(offset - 1)}>‹</button>
         <strong className="font-serif text-lg font-normal capitalize">{format(first, { month: "long", year: "numeric" })}</strong>
-        <button type="button" aria-label="›" className="size-9 rounded-full text-xl hover:bg-card" onClick={() => setOffset(offset + 1)}>›</button>
+        <button type="button" aria-label="›" className="control size-9 rounded-full text-xl" onClick={() => setOffset(offset + 1)}>›</button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-sm">
         {Array.from({ length: 7 }, (_, i) => (

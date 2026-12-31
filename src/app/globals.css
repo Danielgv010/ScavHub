@@ -1,5 +1,5 @@
 @import "tailwindcss";
-:root { color-scheme: light; --bg:#e6e8ec; --surface:#fff; --fg:#16181d; --muted:#525763; --card:#eceef2; --line:#c9cdd5; --sea:#b7cbe0; --land:#fff; --border:#6f7b8c; --accent:#2b45c4; --on-accent:#fff; --danger:#b42318; --yes:#5fa880; --maybe:#dfae45; --no:#d4746a; }
+:root { color-scheme: light; --bg:#e6e8ec; --surface:#fff; --fg:#16181d; --muted:#525763; --card:#eceef2; --line:#c9cdd5; --sea:#b7cbe0; --land:#fff; --border:#6f7b8c; --accent:#2b45c4; --on-accent:#fff; --danger:#b42318; --hint:color-mix(in srgb, var(--accent) 45%, var(--line)); --wash:color-mix(in srgb, var(--accent) 12%, transparent); --yes:#5fa880; --maybe:#dfae45; --no:#d4746a; }
 .dark { color-scheme: dark; --bg:#0f1013; --surface:#1a1c21; --sea:#0d1b2e; --land:#46506a; --border:#8b96b0; --fg:#ededea; --muted:#9a9da5; --card:#262930; --line:#353942; --accent:#9aa8ff; --on-accent:#111215; --danger:#ffa198; --yes:#3f8f64; --maybe:#a98326; --no:#b4574e; }
 @theme inline {
   --color-bg: var(--bg); --color-surface: var(--surface); --color-sea: var(--sea); --color-fg: var(--fg); --color-muted: var(--muted); --color-card: var(--card); --color-line: var(--line);
@@ -7,17 +7,31 @@
   --color-yes: var(--yes); --color-maybe: var(--maybe); --color-no: var(--no);
   --font-sans: var(--font-instrument), sans-serif; --font-serif: var(--font-newsreader), serif;
 }
-@layer base { body { background: var(--bg); color: var(--fg); } button { cursor: pointer; } button:disabled { cursor: default; } h1, h2, h3 { font-family: var(--font-serif); } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } }
+@layer base { body { background: var(--bg); color: var(--fg); } button { cursor: pointer; } button:disabled { cursor: not-allowed; } fieldset:disabled button { cursor: progress; } summary, select { cursor: pointer; } h1, h2, h3 { font-family: var(--font-serif); } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } }
 @layer components {
   .btn { @apply inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-medium whitespace-nowrap disabled:opacity-50; }
-  .field { @apply rounded-lg border border-line bg-surface px-3 py-2.5 font-normal; }
+  .btn:enabled, a.btn { transition: box-shadow 0.2s, border-color 0.2s, background-color 0.2s; }
+  .btn:enabled:hover, a.btn:hover { box-shadow: 0 0 0 3px var(--hint); }
+  .field { @apply rounded-lg border bg-surface px-3 py-2.5 font-normal; border-color: var(--hint); transition: border-color 0.2s; }
+  .field:hover { border-color: var(--accent); }
+
+  /* One rule for the whole app: a tinted border means "you can click this".
+     It brightens on hover, and fades to flat grey when the action is blocked. */
+  .control { border: 1px solid var(--hint); transition: border-color 0.2s, background-color 0.2s, color 0.2s; }
+  .control:enabled:hover, a.control:hover { border-color: var(--accent); }
+  .control:enabled:not([aria-pressed="true"]):hover, a.control:hover { background-color: var(--wash); }
+  .control[aria-pressed="true"] { border-color: var(--fg); background-color: var(--fg); color: var(--bg); }
+  /* The delay stops buttons flashing grey during a quick save. */
+  .control:disabled { border-color: transparent; background-color: var(--card); color: var(--muted); transition-delay: 0.4s; }
+  .control[aria-pressed="true"]:disabled { border-color: var(--muted); background-color: var(--card); color: var(--fg); }
   /* Three equal options with one highlight that slides to the selected one. */
-  .seg { @apply relative grid auto-cols-fr grid-flow-col gap-1 rounded-full border border-line p-1 text-sm; }
+  .seg { @apply relative grid auto-cols-fr grid-flow-col gap-1 rounded-full border p-1 text-sm; border-color: var(--hint); }
   .seg::before { content: ""; @apply absolute top-1 bottom-1 left-1 rounded-full bg-fg opacity-0; width: calc((100% - 1rem) / 3); }
   .seg:has([aria-pressed="true"], input:checked)::before { opacity: 1; }
   .seg:has(button:nth-of-type(2)[aria-pressed="true"], label:nth-of-type(2) input:checked)::before { translate: calc(100% + 0.25rem); }
   .seg:has(button:nth-of-type(3)[aria-pressed="true"], label:nth-of-type(3) input:checked)::before { translate: calc(200% + 0.5rem); }
-  .seg-item { @apply relative z-10 flex h-8 w-full items-center justify-center rounded-full px-3 text-muted aria-pressed:text-bg peer-checked:text-bg; }
+  .seg-item { @apply relative z-10 flex h-8 w-full items-center justify-center rounded-full px-3 text-fg aria-pressed:text-bg peer-checked:text-bg; }
+  button.seg-item:enabled:not([aria-pressed="true"]):hover, input:not(:checked) + .seg-item:hover { background-color: var(--wash); color: var(--accent); }
   .section { @apply rounded-2xl border border-line bg-surface p-5 md:p-8; }
   .heading { @apply text-2xl; }
 }

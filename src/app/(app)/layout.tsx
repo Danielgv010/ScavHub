@@ -15,10 +15,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="mx-auto max-w-4xl px-6 pb-16">
       <header className="flex h-20 items-center gap-8 border-b border-line">
         <strong className="font-serif text-xl font-medium">ScavHub</strong>
-        <nav className="flex flex-1 gap-4 text-sm text-muted">
-          {nav.map((n) => <Link key={n.href} href={n.href}>{t[n.key]}</Link>)}
+        <nav className="flex flex-1 gap-4 text-sm text-accent">
+          {nav.map((n) => <Link key={n.href} href={n.href} className="underline-offset-4 hover:underline">{t[n.key]}</Link>)}
         </nav>
-        <Link href="/profile" aria-label={t.profile}><Avatar name={user.name} image={user.image} /></Link>
+        <Link href="/profile" aria-label={t.profile} title={t.profile} className="control rounded-full p-0.5"><Avatar name={user.name} image={user.image} /></Link>
       </header>
       <main className="py-10">{children}</main>
     </div>
