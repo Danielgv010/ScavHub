@@ -19,7 +19,7 @@ export default async function Home() {
         <ul className="grid gap-6 sm:grid-cols-2">
           {trips.map((trip) => (
             <li key={trip.id}>
-              <Link href={`/trips/${trip.id}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm hover:shadow-lg">
+              <Link href={`/trips/${trip.id}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-(--hint) bg-surface shadow-sm transition hover:border-accent hover:shadow-lg">
                 <Scene seed={trip.id} className="h-40 w-full" />
                 <div className="flex flex-1 flex-col p-5">
                 <p className="font-serif text-2xl break-words group-hover:text-accent">{trip.name}</p>

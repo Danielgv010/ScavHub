@@ -28,12 +28,12 @@ export function AccountActions() {
         <>
           <p className="w-full">{t.delWarn}</p>
           <button className={`${small} bg-danger text-bg`} onClick={remove}>{t.delYes}</button>
-          <button className={small} onClick={() => setConfirming(false)}>{t.keep}</button>
+          <button className={`${small} control`} onClick={() => setConfirming(false)}>{t.keep}</button>
         </>
       ) : (
         <>
-          <button className={`${small} border border-line`} onClick={signOut}>{t.signOut}</button>
-          <button className={`${small} text-danger`} onClick={() => setConfirming(true)}>{t.del}</button>
+          <button className={`${small} control`} onClick={signOut}>{t.signOut}</button>
+          <button className={`${small} border border-danger/40 text-danger hover:border-danger`} onClick={() => setConfirming(true)}>{t.del}</button>
         </>
       )}
       {error && <p role="alert" className="w-full text-danger">{error}</p>}
