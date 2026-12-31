@@ -67,7 +67,7 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
           const mine = votes.find((v) => v.start === p.start && v.userId === userId)?.value;
           return (
             <li key={p.start} className="flex flex-wrap items-center gap-3 rounded-2xl bg-card p-4">
-              <strong className="flex-1">{i + 1}. {range(p.start, p.end)}</strong>
+              <strong className="basis-full sm:basis-0 sm:flex-1">{i + 1}. {range(p.start, p.end)}</strong>
               <div className="order-last flex basis-full flex-col gap-2">
                 <div className="flex items-center gap-3 text-sm">
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-bg">
@@ -92,7 +92,7 @@ export async function Dates({ trip, userId }: { trip: Trip; userId: string }) {
                 </ActionForm>
               ))}
               {plan && !locked && (
-                <ActionForm success={t.lockedToast} action={lockDates.bind(null, trip.id, p.start)}><button className="font-semibold text-accent">{t.lock}</button></ActionForm>
+                <ActionForm success={t.lockedToast} action={lockDates.bind(null, trip.id, p.start)}><button className="h-10 font-semibold text-accent">{t.lock}</button></ActionForm>
               )}
             </li>
           );
