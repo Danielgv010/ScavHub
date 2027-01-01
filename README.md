@@ -4,7 +4,7 @@
 1. Create an app at https://discord.com/developers/applications. Under OAuth2, add the redirect
    `http://localhost:3000/api/auth/callback/discord` and copy the client ID and secret.
 2. In Discord, enable Developer Mode, right-click your server and copy its ID.
-3. `cp .env.example .env` and fill it in. Generate the secret with `openssl rand -base64 32`. Only members of the `DISCORD_GUILD_ID` server can sign in.
+3. `cp .env.example .env` and fill it in. Generate the secret with `openssl rand -base64 32`. Members of the `DISCORD_GUILD_ID` server get in directly; anyone else waits for an admin.
 4. `docker compose up -d`
 5. `npm install && npm run db:generate && npm run db:migrate && npm run dev`
 
@@ -19,5 +19,5 @@ After that, admins manage other users and admins at `/admin`.
 - Menu link: `nav` in `src/app/(app)/layout.tsx`
 
 ## Note
-Server membership is checked at sign-in only. To remove someone already signed in,
-delete their rows in the `session` table.
+Server membership is checked at sign-in only. If someone leaves the server, delete their rows in the
+`session` table so it is checked again.

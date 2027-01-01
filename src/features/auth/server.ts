@@ -31,16 +31,16 @@ export const auth = betterAuth({
       clientSecret: process.env.DISCORD_CLIENT_SECRET!,
       scope: ["guilds"],
       overrideUserInfoOnSignIn: true,
-      // Returning null rejects the sign-in before anything is saved.
+      // Non-members can sign in too, but wait for an admin (see access.ts).
+      // Returning null rejects the sign-in, so a Discord error never removes someone's membership.
       async getUserInfo({ accessToken }) {
         if (!accessToken) return null;
         const [me, guilds] = await Promise.all([
           discord("/users/@me", accessToken),
           discord("/users/@me/guilds", accessToken),
         ]);
-        const isMember =
-          Array.isArray(guilds) && guilds.some((g) => g.id === process.env.DISCORD_GUILD_ID);
-        if (!me || !isMember) return null;
+        if (!me || !Array.isArray(guilds)) return null;
+        const isMember = guilds.some((g) => g.id === process.env.DISCORD_GUILD_ID);
         return {
           user: {
             id: me.id,
