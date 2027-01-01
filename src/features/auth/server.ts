@@ -15,12 +15,13 @@ async function discord(path: string, token: string) {
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   account: { encryptOAuthTokens: true },
-  // Stops users from editing their own username.
+  // Stops users from editing their own username or membership.
   disabledPaths: ["/update-user"],
   user: {
     // Filled from Discord. "input: false" would also drop the values Discord sends.
     additionalFields: {
       username: { type: "string", required: false },
+      guildMember: { type: "boolean", required: false },
     },
     deleteUser: { enabled: true },
   },
@@ -45,6 +46,7 @@ export const auth = betterAuth({
             id: me.id,
             name: me.global_name ?? me.username,
             username: me.username,
+            guildMember: isMember,
             email: me.email ?? `${me.id}@discord.invalid`,
             emailVerified: Boolean(me.verified),
             image: me.avatar
