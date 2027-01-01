@@ -26,7 +26,7 @@ try {
     const friends = ["Lucía", "Marco", "Nadia", "Pablo", "Sofía"];
     for (const [i, name] of friends.entries()) {
       const id = `mock-${i}`;
-      await db.query(`insert into "user" (id, name, username, email) values ($1,$2,$3,$4)`,
+      await db.query(`insert into "user" (id, name, username, email, guild_member) values ($1,$2,$3,$4,true)`,
         [id, name, `mock${i}`, `${id}@mock.invalid`]);
       await db.query(`insert into trip_member (trip_id, user_id, role) values ($1,$2,$3)`,
         [trip, id, i === 0 ? "organizer" : "contributor"]);
