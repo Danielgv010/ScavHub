@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { trip, tripMember } from "@/db/schema";
-import { requireSession } from "@/features/auth/session";
+import { hasAccess } from "@/features/auth/access";
+import { getAccess, requireSession } from "@/features/auth/session";
 import { getTrip } from "./queries";
 import { can, ROLES, type Permission, type Role } from "./roles";
 
@@ -47,6 +48,8 @@ export async function setMember(tripId: string, form: FormData) {
   const userId = field(form, "userId");
   const role = field(form, "role") as Role;
   if (!userId || userId === found.createdBy || !ROLES.includes(role)) throw new Error("Invalid member");
+  const access = await getAccess(userId);
+  if (!access || !hasAccess(access)) throw new Error("Invalid member");
   await db.insert(tripMember).values({ tripId, userId, role })
     .onConflictDoUpdate({ target: [tripMember.tripId, tripMember.userId], set: { role } });
   revalidatePath(`/trips/${tripId}`);

@@ -1,6 +1,7 @@
 import { and, desc, eq, isNotNull, or } from "drizzle-orm";
 import { db } from "@/db";
 import { trip, tripMember, user } from "@/db/schema";
+import { hasAccess } from "@/features/auth/access";
 import type { Access, Role } from "./roles";
 
 const mine = (userId: string) => and(eq(tripMember.tripId, trip.id), eq(tripMember.userId, userId));
@@ -22,9 +23,10 @@ export async function getTrip(id: string, userId: string) {
 
 /** Splits all users into the trip's people and those who can still be added. */
 export async function getPeople(tripId: string, creatorId: string) {
-  const rows = await db.select({ id: user.id, name: user.name, image: user.image, role: tripMember.role })
+  const rows = await db.select({ id: user.id, name: user.name, image: user.image, role: tripMember.role,
+      isAdmin: user.isAdmin, guildMember: user.guildMember, approval: user.approval })
     .from(user).leftJoin(tripMember, and(eq(tripMember.userId, user.id), eq(tripMember.tripId, tripId)))
     .orderBy(user.name);
   const inTrip = (p: (typeof rows)[number]) => p.id === creatorId || p.role !== null;
-  return { people: rows.filter(inTrip), others: rows.filter((p) => !inTrip(p)) };
+  return { people: rows.filter(inTrip), others: rows.filter((p) => !inTrip(p) && hasAccess(p)) };
 }
