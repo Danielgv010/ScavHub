@@ -1,6 +1,7 @@
 import { ActionForm } from "@/components/action-form";
 import { Avatar } from "@/components/avatar";
 import type { user } from "@/db/schema";
+import { hasAccess } from "@/features/auth/access";
 import type { Dictionary } from "@/features/i18n/dictionaries";
 import { setAdmin, setApproval } from "./actions";
 
@@ -15,7 +16,7 @@ export function UserList({ t, title, users, me, empty }: { t: Dictionary; title:
       {!users.length && <p className="text-sm text-muted">{empty}</p>}
       <ul className="divide-y divide-line">
         {users.map((u) => {
-          const access = u.isAdmin || u.guildMember || u.approval === "approved";
+          const access = hasAccess(u);
           // Admins and server members get in regardless of approval.
           const outsider = !u.isAdmin && !u.guildMember;
           const status = u.isAdmin ? t.admin : u.guildMember ? t.serverMember : t[u.approval];
