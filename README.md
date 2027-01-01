@@ -8,6 +8,10 @@
 4. `docker compose up -d`
 5. `npm install && npm run db:generate && npm run db:migrate && npm run dev`
 
+## Admins
+Sign in once, then run `npm run admin -- <your Discord username>`. It updates the database in `DATABASE_URL`.
+After that, admins manage other users and admins at `/admin`.
+
 ## Add a feature
 - Logic and components: `src/features/<name>/`
 - Pages: `src/app/(app)/<name>/` (call `requireSession()` in each page and server action)
